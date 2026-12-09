@@ -18,10 +18,19 @@ export default function About() {
 
             <section
                 className="relative bg-primary bg-cover bg-center bg-no-repeat pt-32 pb-20 overflow-hidden"
-                style={{
-                    backgroundImage: "url('/images/image.png')",
-                }}
+                // style={{
+                //     backgroundImage: "url('/images/image.png')",
+                // }}
             >
+                <img
+                    src="/images/image.png"
+                    alt=""
+                    aria-hidden="true"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                />
                 <div className="absolute inset-0 bg-black/60"></div>
 
                 <div className="container-custom relative z-10 text-center">
@@ -72,6 +81,8 @@ export default function About() {
                                 src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?q=80&w=1200"
                                 alt="Agriculture fields"
                                 className="w-full h-full object-cover"
+                                loading="eager"
+                                decoding="async"
                             />
                             <div className="absolute inset-0 bg-primary/20" />
                         </motion.div>
@@ -82,10 +93,20 @@ export default function About() {
             {/* Mission/Vision */}
            <section
                 className="relative isolate overflow-hidden section-padding bg-cover bg-center bg-no-repeat"
-                style={{
-                    backgroundImage: "url('/images/images1.png')"
-                }}
+                // style={{
+                //     backgroundImage: "url('/images/images1.png')"
+                // }}
+                   
             >
+                <img
+                    src="/images/images1.png"
+                    alt=""
+                    aria-hidden="true"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                />
                 <div
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-r from-[#062D20]/80 via-[#14532D]/75 to-[#062D20]/85 pointer-events-none"

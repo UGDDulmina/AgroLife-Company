@@ -25,10 +25,19 @@ export default function Products() {
 
              <section
                 className="relative bg-primary bg-cover bg-center bg-no-repeat pt-32 pb-20 overflow-hidden"
-                style={{
-                    backgroundImage: "url('/images/image2.png')",
-                }}
+                // style={{
+                //     backgroundImage: "url('/images/image2.png')",
+                // }}
             >
+                <img
+                    src="/images/image2.png"
+                    alt=""
+                    aria-hidden="true"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                />
                 <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/20"></div>
 
                 <div className="container-custom relative z-10">

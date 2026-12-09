@@ -226,6 +226,8 @@ export default function ProductDetails() {
                                 <motion.img
                                     src={product.image}
                                     alt={product.name}
+                                    loading="lazy"
+                                    decoding="async"
                                     whileHover={
                                         reduceMotion ? {} : { scale: 1.05 }
                                     }
