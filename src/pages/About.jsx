@@ -16,11 +16,23 @@ export default function About() {
         <>
             <SeoHead title="About Us" description="Agro Life Enterprise (Pvt) Ltd - A leader in Sri Lanka's agro sector, founded in 2021." />
 
-            {/* Page Header */}
-            <section className="bg-primary pt-32 pb-20">
-                <div className="container-custom text-center">
-                    <Badge variant="accent" className="mb-4">Our Story</Badge>
-                    <h1 className="text-4xl md:text-6xl font-black text-white mb-6">Dedicated to Growth</h1>
+            <section
+                className="relative bg-primary bg-cover bg-center bg-no-repeat pt-32 pb-20 overflow-hidden"
+                style={{
+                    backgroundImage: "url('/images/image.png')",
+                }}
+            >
+                <div className="absolute inset-0 bg-black/60"></div>
+
+                <div className="container-custom relative z-10 text-center">
+                    <Badge variant="accent" className="mb-4">
+                        Our Story
+                    </Badge>
+
+                    <h1 className="text-4xl md:text-6xl font-black text-white mb-6">
+                        Dedicated to Growth
+                    </h1>
+
                     <p className="text-gray-300 max-w-2xl mx-auto text-lg">
                         A provincial leader in the Southern Province, delivering excellence in crop nutrition since 2021.
                     </p>
@@ -28,7 +40,7 @@ export default function About() {
             </section>
 
             {/* Story Section */}
-            <section className="section-padding bg-white">
+            <section className="section-padding bg-[#F5F5EB]">
                 <div className="container-custom">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                         <motion.div {...fadeIn}>
@@ -68,27 +80,63 @@ export default function About() {
             </section>
 
             {/* Mission/Vision */}
-            <section className="section-padding bg-site-bg">
-                <div className="container-custom">
+           <section
+                className="relative isolate overflow-hidden section-padding bg-cover bg-center bg-no-repeat"
+                style={{
+                    backgroundImage: "url('/images/images1.png')"
+                }}
+            >
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-r from-[#062D20]/80 via-[#14532D]/75 to-[#062D20]/85 pointer-events-none"
+                />
+
+                <div className="container-custom relative z-10">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <motion.div {...fadeIn} className="bg-white p-10 rounded-3xl shadow-sm border border-gray-100">
-                            <div className="w-14 h-14 bg-primary/5 text-primary rounded-2xl flex items-center justify-center mb-6">
+
+                        <motion.div
+                            {...fadeIn}
+                            className="group relative overflow-hidden bg-white/10 backdrop-blur-md p-8 md:p-10 rounded-3xl shadow-xl border border-white/20 hover:bg-white/20 hover:border-lime-200/50 transition-all duration-500"
+                        >
+                            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-lime-300 via-green-400 to-transparent" />
+
+                            <div className="w-14 h-14 bg-lime-300/20 text-lime-200 border border-lime-200/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                                 <Target size={32} />
                             </div>
-                            <h3 className="text-2xl font-black mb-4">Our Mission</h3>
-                            <p className="text-gray-600 text-lg leading-relaxed">
+
+                            <h3 className="text-2xl font-black text-white mb-4">
+                                Our Mission
+                            </h3>
+
+                            <div className="w-12 h-1 rounded-full bg-gradient-to-r from-lime-300 to-yellow-300 mb-5" />
+
+                            <p className="text-green-50 text-lg leading-relaxed">
                                 To provide high-quality, innovative agricultural inputs that maximize productivity for Sri Lankan farmers while maintaining global standards of compliance and sustainability.
                             </p>
                         </motion.div>
-                        <motion.div {...fadeIn} transition={{ delay: 0.2 }} className="bg-white p-10 rounded-3xl shadow-sm border border-gray-100">
-                            <div className="w-14 h-14 bg-secondary/5 text-secondary rounded-2xl flex items-center justify-center mb-6">
+
+                        <motion.div
+                            {...fadeIn}
+                            transition={{ delay: 0.2 }}
+                            className="group relative overflow-hidden bg-white/10 backdrop-blur-md p-8 md:p-10 rounded-3xl shadow-xl border border-white/20 hover:bg-white/20 hover:border-yellow-200/50 transition-all duration-500"
+                        >
+                            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-yellow-300 via-lime-300 to-transparent" />
+
+                            <div className="w-14 h-14 bg-yellow-300/20 text-yellow-200 border border-yellow-200/30 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                                 <Eye size={32} />
                             </div>
-                            <h3 className="text-2xl font-black mb-4">Our Vision</h3>
-                            <p className="text-gray-600 text-lg leading-relaxed">
+
+                            <h3 className="text-2xl font-black text-white mb-4">
+                                Our Vision
+                            </h3>
+
+                            <div className="w-12 h-1 rounded-full bg-gradient-to-r from-yellow-300 to-lime-300 mb-5" />
+
+                            <p className="text-green-50 text-lg leading-relaxed">
                                 To be the most trusted name in plant nutrition across Sri Lanka, fostering a future where every farm realizes its full growth potential through science and support.
                             </p>
                         </motion.div>
+
                     </div>
                 </div>
             </section>

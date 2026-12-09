@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useMotionTemplate, useSpring, useReducedMotion } from 'framer-motion';
 import {
     Mail,
     Phone,
@@ -16,6 +16,34 @@ import { SeoHead } from '../components/Layout';
 export default function Contact() {
     const [formState, setFormState] = useState('idle');
     const [errorMessage, setErrorMessage] = useState('');
+
+    const reduceMotion = useReducedMotion();
+    const mouseX = useMotionValue(50);
+    const mouseY = useMotionValue(50);
+    const smoothX = useSpring(mouseX, { stiffness: 80, damping: 25 });
+    const smoothY = useSpring(mouseY, { stiffness: 80, damping: 25 });
+    const spotlight = useMotionTemplate`radial-gradient(circle at ${smoothX}% ${smoothY}%, rgba(190, 242, 100, 0.25), transparent 45%)`;
+
+    const handleMouseMove = (event) => {
+        if (reduceMotion) return;
+        const rect = event.currentTarget.getBoundingClientRect();
+        mouseX.set(((event.clientX - rect.left) / rect.width) * 100);
+        mouseY.set(((event.clientY - rect.top) / rect.height) * 100);
+    };
+
+    const handleMouseLeave = () => {
+        mouseX.set(50);
+        mouseY.set(50);
+    };
+
+    const leaves = [
+        { left: '3%', top: '5%', rotate: 35, size: 140 },
+        { left: '85%', top: '10%', rotate: 75, size: 160 },
+        { left: '45%', top: '35%', rotate: 110, size: 100 },
+        { left: '10%', top: '75%', rotate: -40, size: 120 },
+        { left: '90%', top: '80%', rotate: 45, size: 150 },
+        { left: '55%', top: '90%', rotate: 65, size: 110 }
+    ];
 
     const companyPhone = [
         '+94 776 991 500',
@@ -121,35 +149,165 @@ export default function Contact() {
                 description="Get in touch with Agro Life Enterprise for product inquiries or dealer opportunities."
             />
 
-            <section className="bg-primary pt-32 pb-20">
-                <div className="container-custom">
+           <section
+                onMouseMove={handleMouseMove}
+                onMouseLeave={handleMouseLeave}
+                className="relative isolate overflow-hidden pt-32 pb-20 bg-gradient-to-br from-[#062D20] via-[#14532D] to-[#477C26] border-b border-lime-200/20"
+            >
+                <motion.div
+                    aria-hidden="true"
+                    className="absolute inset-0 pointer-events-none"
+                    style={{ background: spotlight }}
+                />
+
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-0 opacity-[0.12] pointer-events-none"
+                    style={{
+                        backgroundImage:
+                            "radial-gradient(#D7EFB5 1px, transparent 1px)",
+                        backgroundSize: "28px 28px"
+                    }}
+                />
+
+                {leaves.map((leaf, i) => (
+                    <motion.div
+                        key={i}
+                        aria-hidden="true"
+                        className="absolute pointer-events-none opacity-[0.24]"
+                        style={{
+                            left: leaf.left,
+                            top: leaf.top,
+                            width: leaf.size * 0.65,
+                            height: leaf.size
+                        }}
+                        initial={{ rotate: leaf.rotate }}
+                        animate={reduceMotion ? {} : {
+                            x: [0, 25, 0],
+                            y: [0, -35, 0],
+                            rotate: [
+                                leaf.rotate,
+                                leaf.rotate + 25,
+                                leaf.rotate
+                            ]
+                        }}
+                        transition={{
+                            duration: 8 + i * 2,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                            delay: i * 0.5
+                        }}
+                    >
+                        <svg
+                            viewBox="0 0 80 120"
+                            className="w-full h-full"
+                        >
+                            <path
+                                d="M10 110 Q-15 15 75 5 Q95 95 10 110"
+                                fill="#A3D65C"
+                            />
+
+                            <path
+                                d="M10 110 Q40 60 75 5"
+                                stroke="#E5F5C9"
+                                strokeWidth="2"
+                                fill="none"
+                            />
+
+                            <path
+                                d="M25 85 L15 45 M40 60 L65 65 M50 40 L40 20"
+                                stroke="#E5F5C9"
+                                strokeWidth="1.5"
+                                fill="none"
+                            />
+                        </svg>
+                    </motion.div>
+                ))}
+
+                <div className="container-custom relative z-10">
                     <Badge variant="accent" className="mb-4">
                         Get In Touch
                     </Badge>
 
-                    <h1 className="text-4xl md:text-6xl font-black text-white">
+                    <h1 className="text-4xl md:text-6xl font-black text-white drop-shadow-lg">
                         Contact Our Team
                     </h1>
+
+                    <div
+                        aria-hidden="true"
+                        className="mt-6 h-1 w-24 rounded-full bg-gradient-to-r from-lime-300 to-yellow-300"
+                    />
                 </div>
             </section>
 
-            <section className="section-padding bg-site-bg">
-                <div className="container-custom">
+            <section
+                onMouseMove={handleMouseMove}
+                onMouseLeave={handleMouseLeave}
+                className="relative isolate overflow-hidden section-padding bg-gradient-to-br from-[#062D20] via-[#14532D] to-[#477C26]"
+            >
+                <motion.div
+                    aria-hidden="true"
+                    className="absolute inset-0 pointer-events-none"
+                    style={{ background: spotlight }}
+                />
+
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-0 opacity-[0.12] pointer-events-none"
+                    style={{
+                        backgroundImage: 'radial-gradient(#D7EFB5 1px, transparent 1px)',
+                        backgroundSize: '28px 28px'
+                    }}
+                />
+
+                {leaves.map((leaf, i) => (
+                    <motion.div
+                        key={i}
+                        aria-hidden="true"
+                        className="absolute pointer-events-none opacity-[0.24]"
+                        style={{
+                            left: leaf.left,
+                            top: leaf.top,
+                            width: leaf.size * 0.65,
+                            height: leaf.size
+                        }}
+                        initial={{ rotate: leaf.rotate }}
+                        animate={reduceMotion ? { x: 0, y: 0, rotate: leaf.rotate } : {
+                            x: [0, 25, 0],
+                            y: [0, -35, 0],
+                            rotate: [leaf.rotate, leaf.rotate + 25, leaf.rotate]
+                        }}
+                        transition={reduceMotion ? { duration: 0 } : {
+                            duration: 8 + i * 2,
+                            repeat: Infinity,
+                            ease: 'easeInOut',
+                            delay: i * 0.5
+                        }}
+                    >
+                        <svg viewBox="0 0 80 120" className="w-full h-full">
+                            <path d="M10 110 Q-15 15 75 5 Q95 95 10 110" fill="#A3D65C" />
+                            <path d="M10 110 Q40 60 75 5" stroke="#E5F5C9" strokeWidth="2" fill="none" />
+                            <path d="M25 85 L15 45 M40 60 L65 65 M50 40 L40 20" stroke="#E5F5C9" strokeWidth="1.5" fill="none" />
+                        </svg>
+                    </motion.div>
+                ))}
+
+                <div className="container-custom relative z-10">
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
 
                         <div className="lg:col-span-1 space-y-6">
 
-                            <div className="bg-white p-8 rounded-[2rem] shadow-sm border border-gray-100 flex items-start gap-4">
-                                <div className="w-12 h-12 bg-primary/5 text-primary rounded-xl flex items-center justify-center shrink-0">
+                            <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2rem] shadow-lg border border-white/20 flex items-start gap-4 transition-colors duration-300 hover:bg-white/20">
+                                <div className="w-12 h-12 bg-lime-200/15 text-lime-200 rounded-xl flex items-center justify-center shrink-0">
                                     <Phone size={24} />
                                 </div>
 
                                 <div>
-                                    <h4 className="font-bold text-gray-400 uppercase text-xs tracking-widest mb-1">
+                                    <h4 className="font-bold text-lime-200 uppercase text-xs tracking-widest mb-1">
                                         Call Us
                                     </h4>
 
-                                    <div className="flex flex-col text-lg font-black text-primary">
+                                    <div className="flex flex-col text-lg font-black text-white">
                                         {companyPhone.map((phone) => (
                                             <a
                                                 key={phone}
@@ -163,52 +321,52 @@ export default function Contact() {
                                 </div>
                             </div>
 
-                            <div className="bg-white p-8 rounded-[2rem] shadow-sm border border-gray-100 flex items-start gap-4">
-                                <div className="w-12 h-12 bg-primary/5 text-primary rounded-xl flex items-center justify-center shrink-0">
+                            <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2rem] shadow-lg border border-white/20 flex items-start gap-4 transition-colors duration-300 hover:bg-white/20">
+                                <div className="w-12 h-12 bg-lime-200/15 text-lime-200 rounded-xl flex items-center justify-center shrink-0">
                                     <Mail size={24} />
                                 </div>
 
                                 <div className="min-w-0">
-                                    <h4 className="font-bold text-gray-400 uppercase text-xs tracking-widest mb-1">
+                                    <h4 className="font-bold text-lime-200 uppercase text-xs tracking-widest mb-1">
                                         Email Us
                                     </h4>
 
                                     <a
                                         href={`mailto:${companyEmail}`}
-                                        className="text-lg font-black text-primary break-all hover:underline"
+                                        className="text-lg font-black text-white break-all hover:underline"
                                     >
                                         {companyEmail}
                                     </a>
                                 </div>
                             </div>
 
-                            <div className="bg-white p-8 rounded-[2rem] shadow-sm border border-gray-100 flex items-start gap-4">
-                                <div className="w-12 h-12 bg-primary/5 text-primary rounded-xl flex items-center justify-center shrink-0">
+                            <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2rem] shadow-lg border border-white/20 flex items-start gap-4 transition-colors duration-300 hover:bg-white/20">
+                                <div className="w-12 h-12 bg-lime-200/15 text-lime-200 rounded-xl flex items-center justify-center shrink-0">
                                     <MapPin size={24} />
                                 </div>
 
                                 <div>
-                                    <h4 className="font-bold text-gray-400 uppercase text-xs tracking-widest mb-1">
+                                    <h4 className="font-bold text-lime-200 uppercase text-xs tracking-widest mb-1">
                                         Office
                                     </h4>
 
-                                    <p className="text-lg font-black text-primary leading-tight">
+                                    <p className="text-lg font-black text-white leading-tight">
                                         {companyAddress}
                                     </p>
                                 </div>
                             </div>
 
-                            <div className="bg-white p-8 rounded-[2rem] shadow-sm border border-gray-100 flex items-start gap-4">
-                                <div className="w-12 h-12 bg-primary/5 text-primary rounded-xl flex items-center justify-center shrink-0">
+                            <div className="bg-white/10 backdrop-blur-md p-8 rounded-[2rem] shadow-lg border border-white/20 flex items-start gap-4 transition-colors duration-300 hover:bg-white/20">
+                                <div className="w-12 h-12 bg-lime-200/15 text-lime-200 rounded-xl flex items-center justify-center shrink-0">
                                     <Clock size={24} />
                                 </div>
 
                                 <div>
-                                    <h4 className="font-bold text-gray-400 uppercase text-xs tracking-widest mb-1">
+                                    <h4 className="font-bold text-lime-200 uppercase text-xs tracking-widest mb-1">
                                         Hours
                                     </h4>
 
-                                    <p className="text-gray-600 font-bold">
+                                    <p className="text-green-50 font-bold">
                                         {workingHours}
                                     </p>
                                 </div>
@@ -217,7 +375,7 @@ export default function Contact() {
                         </div>
 
                         <div className="lg:col-span-2">
-                            <div className="bg-white p-8 md:p-12 rounded-[2.5rem] shadow-xl border border-gray-100 relative overflow-hidden">
+                            <div className="bg-[#F7FAF3] p-8 md:p-12 rounded-[2.5rem] shadow-2xl border border-lime-200/60 relative overflow-hidden">
 
                                 {formState === 'success' ? (
                                     <motion.div
@@ -287,7 +445,7 @@ export default function Contact() {
                                                             autoComplete="name"
                                                             maxLength={100}
                                                             placeholder="John Doe"
-                                                            className="w-full px-5 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary outline-none transition-all"
+                                                            className="w-full px-5 py-3 rounded-xl bg-white border border-green-200 focus:ring-2 focus:ring-primary outline-none transition-all"
                                                         />
                                                     </div>
 
@@ -307,7 +465,7 @@ export default function Contact() {
                                                             autoComplete="email"
                                                             maxLength={254}
                                                             placeholder="john@example.com"
-                                                            className="w-full px-5 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary outline-none transition-all"
+                                                            className="w-full px-5 py-3 rounded-xl bg-white border border-green-200 focus:ring-2 focus:ring-primary outline-none transition-all"
                                                         />
                                                     </div>
 
@@ -331,7 +489,7 @@ export default function Contact() {
                                                             autoComplete="tel"
                                                             maxLength={25}
                                                             placeholder="+94 77 XXX XXXX"
-                                                            className="w-full px-5 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary outline-none transition-all"
+                                                            className="w-full px-5 py-3 rounded-xl bg-white border border-green-200 focus:ring-2 focus:ring-primary outline-none transition-all"
                                                         />
                                                     </div>
 
@@ -348,7 +506,7 @@ export default function Contact() {
                                                             name="subject"
                                                             required
                                                             defaultValue=""
-                                                            className="w-full px-5 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary outline-none transition-all bg-white"
+                                                            className="w-full px-5 py-3 rounded-xl bg-white border border-green-200 focus:ring-2 focus:ring-primary outline-none transition-all"
                                                         >
                                                             <option value="">
                                                                 Select a reason
@@ -389,7 +547,7 @@ export default function Contact() {
                                                         rows={4}
                                                         maxLength={3000}
                                                         placeholder="How can we assist you today?"
-                                                        className="w-full px-5 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary outline-none transition-all resize-none"
+                                                        className="w-full px-5 py-3 rounded-xl bg-white border border-green-200 focus:ring-2 focus:ring-primary outline-none transition-all resize-none"
                                                     />
                                                 </div>
                                             </fieldset>
@@ -406,7 +564,7 @@ export default function Contact() {
                                             <Button
                                                 type="submit"
                                                 size="lg"
-                                                className="w-full md:w-auto px-12 py-4"
+                                                className="w-full md:w-auto px-12 py-4 shadow-lg shadow-green-900/20"
                                                 disabled={formState === 'sending'}
                                             >
                                                 {formState === 'sending'

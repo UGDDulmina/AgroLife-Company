@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Factory, TrendingUp, Users } from 'lucide-react';
 import { Button, SectionHeading, Badge } from '../components/UI';
@@ -6,6 +5,7 @@ import { SeoHead } from '../components/Layout';
 import ProductCard from '../components/ProductCard';
 import { products } from '../data/products';
 import { companyInfo } from '../data/company';
+import { motion, useReducedMotion } from 'framer-motion';
 
 const fadeIn = {
     initial: { opacity: 0, y: 20 },
@@ -17,9 +17,11 @@ const fadeIn = {
 export default function Home() {
     const featuredProducts = products.slice(0, 6);
 
+const reduceMotion = useReducedMotion();
+
     return (
         <>
-            <SeoHead title="Modern Agro Solutions" />
+            <SeoHead title="" />
 
             {/* Hero Section */}
             <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden bg-primary">
@@ -77,19 +79,29 @@ export default function Home() {
             </div>
 
             {/* Stats Band */}
-            <section className="bg-site-bg section-padding">
-                <div className="container-custom">
+            <section className="relative overflow-hidden section-padding bg-gradient-to-br from-[#E3ECDD] via-[#F5F5EB] to-[#D8E8CE]">
+
+                <div className="absolute -top-32 -left-32 w-80 h-80 rounded-full bg-green-700/5 pointer-events-none"></div>
+
+                <div className="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-green-700/10 pointer-events-none"></div>
+
+                <div className="absolute -bottom-24 -right-24 w-72 h-72 rounded-full border border-green-700/10 pointer-events-none"></div>
+
+                <div className="absolute -bottom-12 -right-12 w-48 h-48 rounded-full border border-green-700/10 pointer-events-none"></div>
+
+                <div className="container-custom relative z-10">
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
                         {companyInfo.stats.map((stat, i) => (
                             <motion.div
                                 key={i}
                                 {...fadeIn}
                                 transition={{ delay: i * 0.1 }}
-                                className="text-center p-8 bg-white rounded-2xl shadow-sm border border-gray-100"
+                                className="text-center p-8 bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm border border-[#DCE5D6]"
                             >
                                 <div className="text-4xl md:text-5xl font-black text-primary mb-2">
                                     {stat.prefix}{stat.value}{stat.suffix}
                                 </div>
+
                                 <div className="text-gray-500 font-bold uppercase tracking-wider text-xs">
                                     {stat.label}
                                 </div>
@@ -134,13 +146,84 @@ export default function Home() {
             </section>
 
             {/* Featured Products */}
-            <section className="section-padding bg-site-bg">
-                <div className="container-custom">
-                    <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-                        <SectionHeading subtitle="Top Solutions" className="mb-0">Quality Crop Nutrition</SectionHeading>
+          <section className="relative overflow-hidden section-padding bg-gradient-to-br from-[#F5F5EB] via-[#F1F5EC] to-[#E0EAD8]">
+
+                <motion.div
+                    aria-hidden="true"
+                    className="absolute -top-32 -left-32 w-80 h-80 md:w-96 md:h-96 rounded-full bg-green-500/20 blur-3xl pointer-events-none"
+                    animate={reduceMotion ? {} : {
+                        x: [0, 100, 0],
+                        y: [0, 60, 0],
+                        scale: [1, 1.3, 1],
+                    }}
+                    transition={{
+                        duration: 12,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                    }}
+                />
+
+                <motion.div
+                    aria-hidden="true"
+                    className="absolute -bottom-32 -right-32 w-80 h-80 md:w-96 md:h-96 rounded-full bg-lime-500/20 blur-3xl pointer-events-none"
+                    animate={reduceMotion ? {} : {
+                        x: [0, -100, 0],
+                        y: [0, -60, 0],
+                        scale: [1, 1.2, 1],
+                    }}
+                    transition={{
+                        duration: 15,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                    }}
+                />
+
+                <motion.div
+                    aria-hidden="true"
+                    className="absolute top-1/3 left-1/3 w-64 h-64 rounded-full bg-yellow-400/10 blur-3xl pointer-events-none"
+                    animate={reduceMotion ? {} : {
+                        x: [0, 80, -80, 0],
+                        y: [0, -40, 40, 0],
+                        scale: [1, 1.2, 1],
+                    }}
+                    transition={{
+                        duration: 18,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                    }}
+                />
+
+                <motion.div
+                    aria-hidden="true"
+                    className="absolute inset-[-24px] opacity-[0.12] pointer-events-none"
+                    style={{
+                        backgroundImage: "radial-gradient(#56794B 1px, transparent 1px)",
+                        backgroundSize: "24px 24px",
+                    }}
+                    animate={reduceMotion ? {} : {
+                        x: [0, 24],
+                        y: [0, 24],
+                    }}
+                    transition={{
+                        duration: 15,
+                        repeat: Infinity,
+                        ease: "linear",
+                    }}
+                />
+
+                <div className="container-custom relative z-10">
+                     <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                        <SectionHeading subtitle="Top Solutions" className="mb-0">
+                            Quality Crop Nutrition
+                        </SectionHeading>
+
                         <Button variant="ghost" asChild className="group">
                             <Link to="/products">
-                                View All Products <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                                View All Products
+                                <ArrowRight
+                                    size={18}
+                                    className="ml-2 group-hover:translate-x-1 transition-transform"
+                                />
                             </Link>
                         </Button>
                     </div>

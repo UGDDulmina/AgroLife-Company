@@ -23,16 +23,25 @@ export default function Products() {
         <>
             <SeoHead title="Our Products" description="Browse our range of plant nutrition, micro fertilizers, and growth regulators." />
 
-            <section className="bg-primary pt-32 pb-20">
-                <div className="container-custom">
+             <section
+                className="relative bg-primary bg-cover bg-center bg-no-repeat pt-32 pb-20 overflow-hidden"
+                style={{
+                    backgroundImage: "url('/images/image2.png')",
+                }}
+            >
+                <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/20"></div>
+
+                <div className="container-custom relative z-10">
                     <div className="flex flex-col md:flex-row justify-between items-end gap-6">
                         <div>
-                            <Badge variant="accent" className="mb-4">Catalog</Badge>
-                            <h1 className="text-4xl md:text-6xl font-black text-white">Our Products</h1>
+                            <Badge variant="accent" className="mb-4">
+                                Catalog
+                            </Badge>
+
+                            <h1 className="text-4xl md:text-6xl font-black text-white">
+                                Our Products
+                            </h1>
                         </div>
-                        {/* <Button variant="secondary" size="lg" className="group">
-                            <Download className="mr-2 group-hover:-translate-y-1 transition-transform" /> Download PDF Catalog
-                        </Button> */}
                     </div>
                 </div>
             </section>
