@@ -212,22 +212,24 @@ const reduceMotion = useReducedMotion();
                 />
 
                 <div className="container-custom relative z-10">
-                     <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-                        <SectionHeading subtitle="Top Solutions" className="mb-0">
-                            Quality Crop Nutrition
-                        </SectionHeading>
+                      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+                            <SectionHeading
+                                subtitle="Top Solutions"
+                                className="mb-0 text-left"
+                            >
+                                Quality Crop Nutrition
+                            </SectionHeading>
 
-                        <Button variant="ghost" asChild className="group">
-                            <Link to="/products">
-                                View All Products
-                                <ArrowRight
-                                    size={18}
-                                    className="ml-2 group-hover:translate-x-1 transition-transform"
-                                />
-                            </Link>
-                        </Button>
-                    </div>
-
+                            <Button variant="ghost" asChild className="group">
+                                <Link to="/products">
+                                    View All Products
+                                    <ArrowRight
+                                        size={18}
+                                        className="ml-2 group-hover:translate-x-1 transition-transform"
+                                    />
+                                </Link>
+                            </Button>
+                        </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {featuredProducts.map((product) => (
                             <ProductCard key={product.id} product={product} />
