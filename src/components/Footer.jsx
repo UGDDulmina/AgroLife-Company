@@ -11,7 +11,7 @@ export default function Footer() {
                     {/* Brand */}
                     <div className="space-y-6">
                         <Link to="/" className="flex items-center gap-2">
-                            <img src="/public/logo-full.png" alt="Agro Life Logo" className="w-10 h-10 object-contain bg-white rounded-full p-1" />
+                            <img src="/public/icon1.png" alt="Agro Life Logo" className="w-10 h-10 object-contain bg-white rounded-full p-1" />
                             <span className="font-extrabold text-2xl tracking-tight">AGRO LIFE</span>
                         </Link>
 

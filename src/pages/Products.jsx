@@ -41,7 +41,7 @@ export default function Products() {
                 <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/20"></div>
 
                 <div className="container-custom relative z-10">
-                    <div className="flex flex-col md:flex-row justify-between items-end gap-6">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
                         <div>
                             <Badge variant="accent" className="mb-4">
                                 Catalog

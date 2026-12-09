@@ -30,7 +30,7 @@ const reduceMotion = useReducedMotion();
                     <div className="absolute inset-0 opacity-50 bg-[url('/hero-bg.jpg')] bg-cover bg-center" />
                 </div>
 
-                <div className="w-full pl-[150px] relative z-20">
+                <div className="w-full px-5 sm:px-8 md:px-12 lg:pl-[150px] relative z-20">
                     <div className="max-w-3xl">
                         <motion.div
                             initial={{ opacity: 0, x: -30 }}
